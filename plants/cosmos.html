@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport"
+            content="width=device-width, initial-scale=1.0"><title>Cosmos
+            (Cosmos bipinnatus Cav.) | Plantipedia</title><meta
+            name="description"
+            content="Discover Cosmos, Cosmos bipinnatus Cav.. Explore its botanical description, classification, habitat, ecology, uses, cultivation and interesting facts."><link
+            rel="stylesheet" href="../style.css"><style>
+        /* Article layout */
+
+        .article-container {
+            width: min(1100px, 92%);
+            margin: 110px auto 60px;
+        }
+
+        .article-header {
+            margin-bottom: 30px;
+        }
+
+        .article-header h1 {
+            font-size: clamp(2.4rem, 5vw, 3.8rem);
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .scientific-name {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        .article-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 310px;
+            gap: 35px;
+            align-items: start;
+        }
+
+        .article-content {
+            min-width: 0;
+        }
+
+        .article-content section {
+            margin-bottom: 35px;
+            scroll-margin-top: 100px;
+        }
+
+        .article-content h2 {
+            color: var(--primary);
+            font-size: 1.65rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+            margin-bottom: 16px;
+        }
+
+        .article-content p {
+            color: var(--text-primary);
+            line-height: 1.85;
+            margin-bottom: 15px;
+        }
+
+        .article-content ul {
+            padding-left: 25px;
+            line-height: 1.9;
+            color: var(--text-primary);
+        }
+
+        .plant-image {
+            margin: 25px 0;
+        }
+
+        .plant-image img {
+            display: block;
+            width: 100%;
+            max-height: 430px;
+            object-fit: cover;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+        }
+
+        .plant-image figcaption {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 9px;
+        }
+
+        /* Table of contents */
+
+        .article-toc {
+            background: rgba(165, 255, 155, 0.06);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 25px 0;
+        }
+
+        .article-toc h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .article-toc ol {
+            padding-left: 22px;
+            line-height: 1.9;
+        }
+
+        .article-toc a {
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .article-toc a:hover {
+            color: var(--primary);
+        }
+
+        /* Botanical profile card */
+
+        .plant-infobox {
+            position: sticky;
+            top: 100px;
+            height: calc(100vh - 125px);
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 0;
+            border: 1px solid rgba(165, 255, 155, 0.2);
+            border-radius: 22px;
+            background: linear-gradient(
+                160deg,
+                rgba(20, 65, 43, 0.98),
+                rgba(6, 27, 19, 0.98)
+            );
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+            scrollbar-width: thin;
+            scrollbar-color: #6baf75 transparent;
+        }
+
+        .plant-infobox::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .plant-infobox::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .plant-infobox::-webkit-scrollbar-thumb {
+            background: #6baf75;
+            border-radius: 10px;
+        }
+
+        .plant-info-heading {
+            padding: 22px 20px 18px;
+            background: linear-gradient(135deg, #a94f83, #5a2949);
+            border-bottom: 1px solid #ffd7ee55;
+        }
+
+        .plant-info-heading span {
+            display: block;
+            color: #ffd7ee;
+            font-size: 0.72rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 7px;
+        }
+
+        .plant-info-heading h2 {
+            color: #ffffff;
+            font-size: 1.8rem;
+            margin: 0;
+        }
+
+        .plant-info-heading p {
+            color: #fff0f8;
+            font-style: italic;
+            margin: 5px 0 0;
+            font-size: 0.95rem;
+        }
+
+        .plant-info-image {
+            padding: 14px 14px 0;
+        }
+
+        .plant-info-image img {
+            display: block;
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 14px;
+        }
+
+        .plant-info-details {
+            padding: 18px 14px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .info-item {
+            min-height: 78px;
+            padding: 12px;
+            background: #ffd7ee12;
+            border: 1px solid #ffd7ee28;
+            border-radius: 12px;
+            transition: 0.25s ease;
+        }
+
+        .info-item:hover {
+            background: #ffd7ee24;
+            transform: translateY(-3px);
+        }
+
+        .info-item span {
+            display: block;
+            color: #ffd7ee;
+            font-size: 0.72rem;
+            margin-bottom: 7px;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+        }
+
+        .info-item strong {
+            display: block;
+            color: #fff0f8;
+            font-size: 0.91rem;
+            line-height: 1.4;
+            font-weight: 600;
+        }
+
+        .plant-info-footer {
+            padding: 13px 18px;
+            border-top: 1px solid #ffd7ee33;
+            color: #ffd7ee;
+            font-size: 0.78rem;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        /* Highlight box */
+
+        .fact-box {
+            padding: 18px;
+            margin: 20px 0;
+            border-left: 4px solid var(--primary);
+            background: rgba(165, 255, 155, 0.07);
+            border-radius: 0 10px 10px 0;
+        }
+
+        .fact-box strong {
+            color: var(--primary);
+        }
+
+        @media (max-width: 800px) {
+            .article-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .plant-infobox {
+                position: static;
+                height: auto;
+                max-height: none;
+                overflow: visible;
+                grid-row: 1;
+            }
+
+            .plant-info-image img {
+                height: 260px;
+            }
+        }
+    
+
+        /* Plantipedia article footer */
+
+        .plantipedia-footer {
+            position: relative;
+            margin-top: 100px;
+            padding: 55px 8% 20px;
+            background: linear-gradient(135deg, #04150e, #09291b, #061b13);
+            border-top: 1px solid rgba(165, 255, 155, 0.18);
+            overflow: hidden;
+        }
+
+        .plantipedia-footer::before {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            top: -180px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(104, 215, 123, 0.10);
+            filter: blur(80px);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .footer-main {
+            position: relative;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 60px;
+            max-width: 1150px;
+            margin: auto;
+            padding-bottom: 45px;
+        }
+
+        .footer-brand h2 {
+            color: #a5ff9b;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+
+        .footer-brand p {
+            max-width: 350px;
+            color: #a9c4b0;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .footer-links h3 {
+            color: #e8f5e9;
+            font-size: 16px;
+            margin-bottom: 7px;
+        }
+
+        .footer-links a {
+            width: fit-content;
+            color: #a9c4b0;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #a5ff9b;
+            transform: translateX(5px);
+        }
+
+        .footer-bottom {
+            position: relative;
+            max-width: 1150px;
+            margin: auto;
+            padding-top: 20px;
+            border-top: 1px solid rgba(165, 255, 155, 0.12);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .footer-bottom p,
+        .footer-bottom span {
+            color: #779582;
+            font-size: 12px;
+            margin: 0;
+        }
+
+        @media (max-width: 700px) {
+            .plantipedia-footer {
+                padding: 45px 7% 20px;
+            }
+
+            .footer-main {
+                grid-template-columns: 1fr 1fr;
+                gap: 35px 25px;
+            }
+
+            .footer-brand {
+                grid-column: 1 / -1;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .footer-main {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-brand {
+                grid-column: auto;
+            }
+        }
+
+    
+        /* Keep the Main Uses value compact inside the infobox. */
+        .info-item.main-uses { min-height: 78px; }
+        .info-item.main-uses strong { font-size: 0.72rem; line-height: 1.3; }
+
+</style></head><body>
+        <header class="navbar"><a href="../index.html" class="logo">Plantipedia
+                🌺</a><nav class="nav-links"><a href="../index.html">Home</a><a
+                    href="../index.html#plants">Plants</a><a
+                    href="../index.html#categories">Categories</a><a
+                    href="../index.html#about">About</a></nav></header>
+        <main class="article-container"><header
+                class="article-header"><h1>Cosmos</h1><p
+                    class="scientific-name"><em>Cosmos bipinnatus
+                        Cav.</em></p></header><div
+                class="article-layout"><article class="article-content"><section
+                        id="introduction">
+                        <h2>Introduction</h2>
+                        <p>Cosmos is a graceful annual flowering plant in the
+                            daisy family, Asteraceae. It is admired for finely
+                            divided foliage and simple, daisy-like flowers
+                            carried on slender stems.</p>
+                        <p>Cosmos is valued for its distinctive appearance and
+                            practical horticultural importance. Its growth
+                            habit, flowering pattern and preferred conditions
+                            vary with climate and cultivar.</p>
+                        <figure class="plant-image">
+                            <img
+                                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRnSv4Gzj1NBtFoywF4AqdyhAV_jLasadw9qdwVOTvP4Z0s4q0sY7QCY0LX&s=10"
+                                alt="Green foliage in a botanical setting"
+                                loading="lazy">
+                            <figcaption>Cosmos flowers in differentshades of pink and purple growing on field</figcaption>
+                        </figure>
+                    </section>
+                    <nav class="article-toc"
+                        aria-label="Table of contents"><h3>Contents</h3><ol>
+                            <li><a href="#description">Botanical
+                                    description</a></li><li><a
+                                    href="#classification">Scientific
+                                    classification</a></li><li><a
+                                    href="#habitat">Habitat and
+                                    distribution</a></li><li><a
+                                    href="#ecology">Ecology and
+                                    pollination</a></li><li><a href="#uses">Uses
+                                    and importance</a></li><li><a
+                                    href="#cultivation">Cultivation and
+                                    care</a></li><li><a
+                                    href="#facts">Interesting
+                                    facts</a></li></ol></nav>
+                    <section id="description"><h2>Botanical
+                            description</h2><p>Cosmos plants have upright,
+                            branching stems and delicate, thread-like divided
+                            leaves. Each flower head has a central cluster of
+                            yellow disc florets surrounded by broad ray florets,
+                            commonly pink, white or magenta in this
+                            species.</p><p>Plant size, flower form and foliage
+                            characteristics can differ among cultivars and
+                            according to growing conditions. For identification,
+                            the combination of leaf arrangement, flower
+                            structure and growth habit is more useful than
+                            flower colour alone.</p></section>
+                    <section id="classification"><h2>Scientific
+                            classification</h2><p>Cosmos belongs to the family
+                            <em>Asteraceae</em>. Its accepted botanical name is
+                            <em>Cosmos
+                                bipinnatus</em>.</p><ul><li><strong>Kingdom:</strong>
+                                Plantae</li><li><strong>Clade:</strong>
+                                Angiosperms</li><li><strong>Clade:</strong>
+                                Eudicots</li><li><strong>Order:</strong>
+                                Asterales</li><li><strong>Family:</strong>
+                                <em>Asteraceae</em></li><li><strong>Genus:</strong>
+                                <em>Cosmos</em></li><li><strong>Species:</strong>
+                                <em>Cosmos bipinnatus Cav.</em></li></ul><div
+                            class="fact-box"><strong>Botanical note:</strong>
+                            Cultivated varieties may differ substantially from
+                            wild or ancestral forms.</div></section>
+                    <section id="habitat"><h2>Habitat and
+                            distribution</h2><p>Cosmos bipinnatus is native to
+                            Mexico and parts of Central America. It has become
+                            naturalised or widely cultivated in many regions and
+                            is commonly planted in sunny gardens and
+                            meadows.</p><p>In cultivation, the plant performs
+                            best when its light, moisture and soil requirements
+                            are matched to local conditions. In humid tropical
+                            climates, drainage and airflow can be especially
+                            important.</p></section>
+                    <section id="ecology"><h2>Ecology and pollination</h2><p>The
+                            flowers attract bees, butterflies and other insects.
+                            Because plants can flower over a long period, they
+                            may provide a continuing source of nectar and pollen
+                            in suitable climates.</p><p>Flowering plants can
+                            contribute to garden biodiversity by providing food
+                            and shelter for insects. Avoid unnecessary pesticide
+                            use when flowers are attracting
+                            pollinators.</p></section>
+                    <section id="uses"><h2>Uses and importance</h2><p>Cosmos is
+                            primarily valued in horticulture, although its uses
+                            vary by species and cultivar.</p><ul><li>Ornamental
+                                borders: airy foliage and flowers suit informal
+                                and cottage-style gardens.</li>
+                            <li>Cut flowers: long stems are useful for light,
+                                natural-looking arrangements.</li>
+                            <li>Pollinator planting: flower heads attract bees
+                                and butterflies.</li>
+                            <li>Low-input gardens: cosmos can grow well in
+                                relatively poor soil and often
+                                self-seeds.</li></ul></section>
+                    <section id="cultivation"><h2>Cultivation and
+                            care</h2><p>Successful cultivation depends on
+                            choosing a suitable site and avoiding extremes of
+                            moisture or temperature.</p><ul><li>Sunlight: grow
+                                in full sun for sturdy stems and abundant
+                                flowers.</li>
+                            <li>Soil: moderately fertile, well-drained soil is
+                                suitable; overly rich soil can produce excess
+                                foliage.</li>
+                            <li>Water: water during establishment and prolonged
+                                dry spells.</li>
+                            <li>Support: tall varieties may need support in
+                                windy locations.</li>
+                            <li>Deadheading: remove spent flowers to prolong
+                                blooming; leave some heads if seed is
+                                desired.</li>
+                            <li>Propagation: sow seeds directly after frost risk
+                                has passed or when warm conditions
+                                begin.</li></ul><div
+                            class="fact-box"><strong>Growing tip:</strong>
+                            Observe the plant regularly and adjust watering to
+                            the soil's moisture rather than following a rigid
+                            daily schedule.</div></section>
+                    <section id="facts"><h2>Interesting facts</h2><ul><li>The
+                                finely divided leaves give cosmos a light,
+                                feathery appearance.</li>
+                            <li>Cosmos often self-seeds where conditions are
+                                favourable.</li>
+                            <li>The genus name Cosmos comes from a Greek word
+                                associated with order and
+                                harmony.</li></ul></section></article>
+                <aside class="plant-infobox"><div
+                        class="plant-info-heading"><span>Botanical
+                            Profile</span><h2>Cosmos</h2><p><em>Cosmos
+                                bipinnatus Cav.</em></p></div><div
+                        class="plant-info-image"><img
+                            src="https://i0.wp.com/www.makergardener.com/wp-content/uploads/2022/09/pink-cosmos-flower.jpg?resize=600%2C800&ssl=1"
+                            alt="Cosmos botanical profile"
+                            loading="lazy"></div><div
+                        class="plant-info-details"><div
+                            class="info-item"><span>Family</span><strong>Asteraceae</strong></div>
+                        <div class="info-item"><span>Plant
+                                type</span><strong>Annual herb</strong></div>
+                        <div class="info-item"><span>Native
+                                range</span><strong>Mexico and Central
+                                America</strong></div>
+                        <div class="info-item"><span>Flower
+                                colour</span><strong>Pink, white, magenta and
+                                purple</strong></div>
+                        <div class="info-item"><span>Sunlight</span><strong>Full
+                                sun</strong></div>
+                        <div
+                            class="info-item"><span>Propagation</span><strong>Seed</strong></div>
+                        <div class="info-item"><span>Flowering
+                                season</span><strong>Summer to
+                                autumn</strong></div>
+                        <div class="info-item main-uses"><span>Main
+                                uses</span><strong>Cottage gardens, cut flowers,
+                                pollinator planting</strong></div></div><div
+                        class="plant-info-footer">PLANTIPEDIA • PLANT
+                        PROFILE</div></aside></div></main>
+        <footer class="plantipedia-footer"><div class="footer-main"><div
+                    class="footer-brand"><h2>plantipedia 🌿</h2><p>Discover the
+                        beauty, diversity, and importance of the plant kingdom.
+                        Explore nature, one plant at a time.</p></div><div
+                    class="footer-links"><h3>Explore</h3><a
+                        href="../index.html">Home</a><a
+                        href="../index.html#plants">Plants</a><a
+                        href="../index.html#categories">Categories</a></div><div
+                    class="footer-links"><h3>Discover</h3><a
+                        href="../index.html#about">About Plantipedia</a><a
+                        href="#top">Back to Top ↑</a></div></div><div
+                class="footer-bottom"><p>© 2026 Plantipedia. All rights
+                    reserved.</p><span>Made for nature lovers
+                    🌱</span></div></footer><script
+            src="../script.js"></script></body></html>

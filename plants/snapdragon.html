@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>Snapdragon (Antirrhinum majus) | Plantipedia</title>
+        <meta name="description"
+            content="Discover Snapdragon, Antirrhinum majus. Explore its botanical description, classification, habitat, ecology, uses, cultivation and interesting facts.">
+        <link rel="stylesheet" href="../style.css">
+
+        <style>
+        /* Article layout */
+
+        .article-container {
+            width: min(1100px, 92%);
+            margin: 110px auto 60px;
+        }
+
+        .article-header {
+            margin-bottom: 30px;
+        }
+
+        .article-header h1 {
+            font-size: clamp(2.4rem, 5vw, 3.8rem);
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .scientific-name {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        .article-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 310px;
+            gap: 35px;
+            align-items: start;
+        }
+
+        .article-content {
+            min-width: 0;
+        }
+
+        .article-content section {
+            margin-bottom: 35px;
+            scroll-margin-top: 100px;
+        }
+
+        .article-content h2 {
+            color: var(--primary);
+            font-size: 1.65rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+            margin-bottom: 16px;
+        }
+
+        .article-content p {
+            color: var(--text-primary);
+            line-height: 1.85;
+            margin-bottom: 15px;
+        }
+
+        .article-content ul {
+            padding-left: 25px;
+            line-height: 1.9;
+            color: var(--text-primary);
+        }
+
+        .plant-image {
+            margin: 25px 0;
+        }
+
+        .plant-image img {
+            display: block;
+            width: 100%;
+            max-height: 430px;
+            object-fit: cover;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+        }
+
+        .plant-image figcaption {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 9px;
+        }
+
+        /* Table of contents */
+
+        .article-toc {
+            background: rgba(165, 255, 155, 0.06);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 25px 0;
+        }
+
+        .article-toc h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .article-toc ol {
+            padding-left: 22px;
+            line-height: 1.9;
+        }
+
+        .article-toc a {
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .article-toc a:hover {
+            color: var(--primary);
+        }
+
+        /* Botanical profile card */
+
+        .plant-infobox {
+            position: sticky;
+            top: 100px;
+            height: calc(100vh - 125px);
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 0;
+            border: 1px solid rgba(165, 255, 155, 0.2);
+            border-radius: 22px;
+            background: linear-gradient(
+                160deg,
+                rgba(20, 65, 43, 0.98),
+                rgba(6, 27, 19, 0.98)
+            );
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+            scrollbar-width: thin;
+            scrollbar-color: #6baf75 transparent;
+        }
+
+        .plant-infobox::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .plant-infobox::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .plant-infobox::-webkit-scrollbar-thumb {
+            background: #6baf75;
+            border-radius: 10px;
+        }
+
+        .plant-info-heading {
+            padding: 22px 20px 18px;
+            background: linear-gradient(135deg, #66521b, #3b3514);
+            border-bottom: 1px solid rgba(255, 220, 120, 0.18);
+        }
+
+        .plant-info-heading span {
+            display: block;
+            color: #ffe18a;
+            font-size: 0.72rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 7px;
+        }
+
+        .plant-info-heading h2 {
+            color: #ffffff;
+            font-size: 1.8rem;
+            margin: 0;
+        }
+
+        .plant-info-heading p {
+            color: #f2e5bc;
+            font-style: italic;
+            margin: 5px 0 0;
+            font-size: 0.95rem;
+        }
+
+        .plant-info-image {
+            padding: 14px 14px 0;
+        }
+
+        .plant-info-image img {
+            display: block;
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 14px;
+        }
+
+        .plant-info-details {
+            padding: 18px 14px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .info-item {
+            min-height: 78px;
+            padding: 12px;
+            background: rgba(255, 220, 120, 0.055);
+            border: 1px solid rgba(255, 220, 120, 0.12);
+            border-radius: 12px;
+            transition: 0.25s ease;
+        }
+
+        .info-item:hover {
+            background: rgba(255, 220, 120, 0.12);
+            transform: translateY(-3px);
+        }
+
+        .info-item span {
+            display: block;
+            color: #d6c58d;
+            font-size: 0.72rem;
+            margin-bottom: 7px;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+        }
+
+        .info-item strong {
+            display: block;
+            color: #fff5d8;
+            font-size: 0.91rem;
+            line-height: 1.4;
+            font-weight: 600;
+        }
+
+        .plant-info-footer {
+            padding: 13px 18px;
+            border-top: 1px solid rgba(255, 220, 120, 0.15);
+            color: #ffe18a;
+            font-size: 0.78rem;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        /* Highlight box */
+
+        .fact-box {
+            padding: 18px;
+            margin: 20px 0;
+            border-left: 4px solid var(--primary);
+            background: rgba(165, 255, 155, 0.07);
+            border-radius: 0 10px 10px 0;
+        }
+
+        .fact-box strong {
+            color: var(--primary);
+        }
+
+        @media (max-width: 800px) {
+            .article-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .plant-infobox {
+                position: static;
+                height: auto;
+                max-height: none;
+                overflow: visible;
+                grid-row: 1;
+            }
+
+            .plant-info-image img {
+                height: 260px;
+            }
+        }
+    
+
+        /* Plantipedia article footer */
+
+        .plantipedia-footer {
+            position: relative;
+            margin-top: 100px;
+            padding: 55px 8% 20px;
+            background: linear-gradient(135deg, #04150e, #09291b, #061b13);
+            border-top: 1px solid rgba(165, 255, 155, 0.18);
+            overflow: hidden;
+        }
+
+        .plantipedia-footer::before {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            top: -180px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(104, 215, 123, 0.10);
+            filter: blur(80px);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .footer-main {
+            position: relative;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 60px;
+            max-width: 1150px;
+            margin: auto;
+            padding-bottom: 45px;
+        }
+
+        .footer-brand h2 {
+            color: #a5ff9b;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+
+        .footer-brand p {
+            max-width: 350px;
+            color: #a9c4b0;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .footer-links h3 {
+            color: #e8f5e9;
+            font-size: 16px;
+            margin-bottom: 7px;
+        }
+
+        .footer-links a {
+            width: fit-content;
+            color: #a9c4b0;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #a5ff9b;
+            transform: translateX(5px);
+        }
+
+        .footer-bottom {
+            position: relative;
+            max-width: 1150px;
+            margin: auto;
+            padding-top: 20px;
+            border-top: 1px solid rgba(165, 255, 155, 0.12);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .footer-bottom p,
+        .footer-bottom span {
+            color: #779582;
+            font-size: 12px;
+            margin: 0;
+        }
+
+        @media (max-width: 700px) {
+            .plantipedia-footer {
+                padding: 45px 7% 20px;
+            }
+
+            .footer-main {
+                grid-template-columns: 1fr 1fr;
+                gap: 35px 25px;
+            }
+
+            .footer-brand {
+                grid-column: 1 / -1;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .footer-main {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-brand {
+                grid-column: auto;
+            }
+        }
+
+    
+        /* Plant-specific botanical profile palette */
+        .plant-info-heading { background: linear-gradient(135deg, #a74469,#54233d); border-bottom-color: #ffc0d555; }
+        .plant-info-heading span, .plant-info-footer { color: #ffc0d5; }
+        .plant-info-heading p { color: #f4eafa; }
+        .info-item { background: #ffc0d512; border-color: #ffc0d530; }
+        .info-item span { color: #ffc0d5; }
+        .info-item strong { font-size: 0.86rem; }
+        .info-item.main-uses strong { font-size: 0.72rem; line-height: 1.3; }
+
+    </style>
+    </head>
+    <body>
+
+        <!-- Navigation -->
+        <header class="navbar">
+            <a href="../index.html" class="logo">Plantipedia 🌺</a>
+            <nav class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="../index.html#plants">Plants</a>
+                <a href="../index.html#categories">Categories</a>
+                <a href="../index.html#about">About</a>
+            </nav>
+        </header>
+
+        <main class="article-container">
+            <header class="article-header">
+                <h1>Snapdragon</h1>
+                <p class="scientific-name">Antirrhinum majus</p>
+            </header>
+
+            <div class="article-layout">
+                <article class="article-content">
+                    <section id="introduction">
+                        <h2>Introduction</h2>
+                        <p>The garden snapdragon (<em>Antirrhinum majus</em>) is
+                            a flowering plant admired for its upright spikes of
+                            colourful, two-lipped flowers. Its common name
+                            refers to the flower’s resemblance to a small
+                            dragon’s mouth.</p>
+                        <p>Snapdragons are popular in ornamental beds and as cut
+                            flowers. They are especially valued in cool-season
+                            gardens for their tall flower stems and broad range
+                            of colours.</p>
+                        <figure class="plant-image"><img
+                                src="https://gardenerspath.com/wp-content/uploads/2021/05/How-to-Grow-Snapdragon-FB.jpg"
+                                alt="Snapdragon flower in bloom"
+                                loading="lazy"><figcaption>Snapdragon
+                                (Antirrhinum majus) in
+                                flower.</figcaption></figure>
+                    </section>
+                    <nav class="article-toc"
+                        aria-label="Table of contents"><h3>Contents</h3><ol><li><a
+                                    href="#description">Botanical
+                                    description</a></li><li><a
+                                    href="#classification">Scientific
+                                    classification</a></li><li><a
+                                    href="#habitat">Habitat and
+                                    distribution</a></li><li><a
+                                    href="#ecology">Ecology and
+                                    pollination</a></li><li><a href="#uses">Uses
+                                    and importance</a></li><li><a
+                                    href="#cultivation">Cultivation and
+                                    care</a></li><li><a
+                                    href="#facts">Interesting
+                                    facts</a></li></ol></nav><section
+                        id="description">
+                        <h2>Botanical description</h2>
+                        <p>Snapdragon is a herbaceous plant that may behave as a
+                            short-lived perennial in mild climates but is
+                            commonly grown as an annual. It develops upright
+                            stems with narrow to lance-shaped leaves arranged in
+                            opposite pairs near the base and alternately higher
+                            up.</p>
+                        <p>Flowers are arranged along terminal spikes. Each
+                            flower has a tubular corolla with an upper and lower
+                            lip; gently squeezing the sides can make the “mouth”
+                            open. The fruit is a capsule containing numerous
+                            small seeds.</p>
+                        <figure class="plant-image"><img
+                                src="https://images.pexels.com/photos/40946819/pexels-photo-40946819.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                                alt="Close-up or second view of Snapdragon"
+                                loading="lazy"><figcaption>A closer view of
+                                Snapdragon and its floral
+                                features.</figcaption></figure>
+                    </section>
+                    <section id="classification">
+                        <h2>Scientific classification</h2>
+                        <p>Snapdragon belongs to the family
+                            <em>Plantaginaceae</em>. Classification: Kingdom
+                            Plantae; Angiosperms; Eudicots; Order Lamiales;
+                            Family Plantaginaceae; Genus <em>Antirrhinum</em>;
+                            Species <em>Antirrhinum majus</em>.</p>
+                    </section>
+                    <section id="habitat">
+                        <h2>Habitat and distribution</h2>
+                        <p>The species is native to the Mediterranean region,
+                            where it grows in rocky places, walls and open
+                            habitats. It is now cultivated widely in temperate
+                            and subtropical regions.</p>
+                        <p>It generally favours bright conditions and
+                            well-drained soil. In warm regions, it is often
+                            planted during cooler months to avoid heat
+                            stress.</p>
+                    </section>
+                    <section id="ecology">
+                        <h2>Ecology and pollination</h2>
+                        <p>The flower’s shape can favour visits by relatively
+                            strong insects, including bumblebees, which can push
+                            between the floral lips to reach nectar.</p>
+                        <p>Cultivated varieties differ in flower shape and
+                            accessibility, so pollinator visits vary. The plant
+                            produces many small seeds that can be collected for
+                            future sowing.</p>
+                    </section>
+                    <section id="uses">
+                        <h2>Uses and importance</h2>
+                        <p>Snapdragons are grown for ornamental displays and the
+                            cut-flower trade.</p>
+                        <p>Tall varieties add vertical structure to borders and
+                            bouquets, while dwarf cultivars suit containers and
+                            edging. Their flowers also add seasonal diversity to
+                            pollinator-friendly gardens.</p>
+                    </section>
+                    <section id="cultivation">
+                        <h2>Cultivation and care</h2>
+                        <p>Grow snapdragons in fertile, well-drained soil in a
+                            sunny position. In very warm conditions, light
+                            afternoon shade can help extend flowering.</p>
+                        <p>Water at the base when the soil begins to dry,
+                            avoiding prolonged waterlogging. Remove spent flower
+                            spikes to encourage further blooms, and stake tall
+                            varieties in exposed locations. Sow seeds in cool
+                            conditions and handle young seedlings carefully.</p>
+                    </section>
+                    <section id="facts">
+                        <h2>Interesting facts</h2>
+                        <p>Snapdragon flowers are often used to demonstrate
+                            bilateral symmetry in plants. The flower’s “mouth”
+                            is formed by specialised petals that open when
+                            pressure is applied from the sides.</p>
+                    </section>
+
+                </article>
+
+                <!-- Botanical profile card: same structure and classes as the Sunflower template -->
+                <aside class="plant-infobox">
+                    <div class="plant-info-heading"><span>Botanical
+                            Profile</span><h2>Snapdragon</h2><p>Antirrhinum
+                            majus</p></div>
+                    <div class="plant-info-image"><img
+                            src="https://images.pexels.com/photos/12272040/pexels-photo-12272040.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                            alt="Snapdragon flower" loading="lazy"></div>
+                    <div class="plant-info-details">
+                        <div
+                            class="info-item"><span>Family</span><strong>Plantaginaceae</strong></div>
+                        <div class="info-item"><span>Plant
+                                type</span><strong>Herbaceous flowering
+                                perennial, usually grown as
+                                annual</strong></div>
+                        <div class="info-item"><span>Native
+                                range</span><strong>Mediterranean
+                                region</strong></div>
+                        <div class="info-item"><span>Flower
+                                colour</span><strong>Pink, red, yellow, orange,
+                                white and purple</strong></div>
+                        <div class="info-item"><span>Sunlight</span><strong>Full
+                                sun to partial shade</strong></div>
+                        <div
+                            class="info-item"><span>Propagation</span><strong>Seeds;
+                                cuttings for selected cultivars</strong></div>
+                        <div class="info-item"><span>Flowering
+                                season</span><strong>Cool season to
+                                spring</strong></div>
+                        <div class="info-item main-uses"><span>Main
+                                uses</span><strong>Cut flowers; bedding;
+                                pollinator gardens</strong></div>
+                    </div><div class="plant-info-footer">PLANTIPEDIA • PLANT
+                        PROFILE</div></aside>
+            </div>
+        </main>
+
+        <footer class="plantipedia-footer">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <h2>plantipedia 🌿</h2>
+                    <p>Discover the beauty, diversity, and importance of the
+                        plant kingdom. Explore nature, one plant at a time.</p>
+                </div>
+                <div class="footer-links">
+                    <h3>Explore</h3>
+                    <a href="../index.html">Home</a>
+                    <a href="../index.html#plants">Plants</a>
+                    <a href="../index.html#categories">Categories</a>
+                </div>
+                <div class="footer-links">
+                    <h3>Discover</h3>
+                    <a href="../index.html#about">About Plantipedia</a>
+                    <a href="#top">Back to Top ↑</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Plantipedia. All rights reserved.</p>
+                <span>Made for nature lovers 🌱</span>
+            </div>
+        </footer>
+
+        <script src="../script.js"></script>
+    </body>
+</html>
