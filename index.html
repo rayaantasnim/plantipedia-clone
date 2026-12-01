@@ -118,7 +118,20 @@
         <a href="#about">About</a>
       </div>
 
-      <div class="nav-search">
+      <button
+        type="button"
+        class="nav-search-toggle"
+        aria-label="Search plants"
+        aria-expanded="false"
+        aria-controls="nav-search-drawer"
+      >
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.2"/>
+          <path d="M20 20L16.65 16.65" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <div id="nav-search-drawer" class="nav-search">
         <form id="nav-search-form" class="nav-search-form" autocomplete="off">
           <input
             type="search"
@@ -131,6 +144,7 @@
             spellcheck="false"
           >
           <button type="submit">Go</button>
+          <button type="button" class="nav-search-close" aria-label="Close search">✕</button>
         </form>
         <div
           id="nav-search-results"

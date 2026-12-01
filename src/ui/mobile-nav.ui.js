@@ -39,6 +39,16 @@ export function initMobileNav() {
         toggle.classList.toggle("active", isOpen);
         toggle.setAttribute("aria-expanded", String(isOpen));
         toggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+
+        if (isOpen) {
+            navbar.classList.remove("search-open");
+            const searchToggle = navbar.querySelector(".nav-search-toggle");
+            if (searchToggle) {
+                searchToggle.classList.remove("active");
+                searchToggle.setAttribute("aria-expanded", "false");
+                searchToggle.setAttribute("aria-label", "Search plants");
+            }
+        }
     });
 
     clonedLinks.querySelectorAll("a").forEach(link => {

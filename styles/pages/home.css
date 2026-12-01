@@ -267,10 +267,10 @@
     box-shadow: 0 8px 30px rgba(165, 255, 155, 0.2);
 }
 
-@media (max-width: 700px) {
+@media (max-width: 699px) {
     .hero {
-        min-height: 690px;
-        padding: 162px 18px 120px;
+        min-height: 670px;
+        padding: 125px 18px 110px;
     }
 
     .hero h1 {
