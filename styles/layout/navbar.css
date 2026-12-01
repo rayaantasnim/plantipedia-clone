@@ -23,36 +23,102 @@
     box-shadow: 0 8px 35px rgba(0, 0, 0, 0.28);
 }
 
+/* Unified Botanical Brand Lockup (Shared with Footer) */
+
+.brand-logo,
 .logo {
-    font-size: 1.55rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.48rem;
     font-weight: 800;
-    letter-spacing: -0.8px;
+    letter-spacing: -0.7px;
+    line-height: 1;
     color: var(--text-primary);
+    text-decoration: none;
     white-space: nowrap;
     flex-shrink: 0;
+    transition: transform 0.25s ease, opacity 0.25s ease;
 }
 
-.logo span {
-    color: var(--primary);
+.brand-logo:hover,
+.logo:hover {
+    transform: translateY(-1px);
+}
+
+.brand-mark {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    display: block;
+    filter: drop-shadow(0 3px 10px rgba(165, 255, 155, 0.18));
+}
+
+.brand-wordmark {
+    display: inline-flex;
+    align-items: baseline;
+    letter-spacing: -0.7px;
+}
+
+.brand-wordmark strong,
+.logo span.brand-accent {
+    font-weight: 800;
+    background: linear-gradient(135deg, #c6ffbe 0%, var(--primary) 55%, var(--primary-dark) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 28px;
+    gap: 10px;
 }
 
 .nav-links a {
+    position: relative;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid transparent;
     font-size: 0.92rem;
     font-weight: 500;
     color: var(--text-secondary);
-    transition: var(--transition);
+    transition: color 0.22s ease, background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     white-space: nowrap;
+    flex-shrink: 0;
 }
 
-.nav-links a:hover,
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 4px;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, var(--primary), transparent);
+    opacity: 0;
+    transform: scaleX(0.4);
+    transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.nav-links a:hover {
+    color: var(--text-primary);
+    background: rgba(165, 255, 155, 0.08);
+    border-color: rgba(165, 255, 155, 0.16);
+}
+
 .nav-links a.active {
     color: var(--primary);
+    font-weight: 650;
+    background: rgba(165, 255, 155, 0.14);
+    border-color: rgba(165, 255, 155, 0.34);
+    box-shadow: 0 4px 18px rgba(165, 255, 155, 0.14);
+}
+
+.nav-links a.active::after {
+    opacity: 1;
+    transform: scaleX(1);
 }
 
 /* Mobile Hamburger Toggle & Panel */
@@ -60,10 +126,10 @@
 .mobile-menu-toggle {
     display: none;
     background: rgba(165, 255, 155, 0.08);
-    border: 1px solid rgba(165, 255, 155, 0.22);
+    border: 1px solid rgba(165, 255, 155, 0.24);
     border-radius: 10px;
     cursor: pointer;
-    padding: 7px 9px;
+    padding: 8px 10px;
     flex-shrink: 0;
     transition: var(--transition);
 }
@@ -99,7 +165,7 @@
     position: absolute;
     top: calc(100% + 10px);
     right: 0;
-    width: min(250px, 85vw);
+    width: min(260px, 86vw);
     padding: 12px;
     background: #092719;
     border: 1px solid var(--border);
@@ -123,6 +189,7 @@
     display: block;
     padding: 10px 14px;
     border-radius: 9px;
+    border: 1px solid transparent;
     font-size: 0.94rem;
     font-weight: 500;
     color: var(--text-secondary);
@@ -131,8 +198,10 @@
 
 .mobile-menu-links a:hover,
 .mobile-menu-links a.active {
-    background: rgba(165, 255, 155, 0.12);
+    background: rgba(165, 255, 155, 0.14);
+    border-color: rgba(165, 255, 155, 0.28);
     color: var(--primary);
+    font-weight: 650;
 }
 
 @media (max-width: 1000px) {
@@ -142,7 +211,12 @@
     }
 
     .nav-links {
-        gap: 18px;
+        gap: 6px;
+    }
+
+    .nav-links a {
+        padding: 7px 11px;
+        font-size: 0.88rem;
     }
 }
 
@@ -150,14 +224,23 @@
     .navbar {
         top: 10px;
         width: 94%;
-        min-height: 62px;
-        padding: 8px 14px;
-        border-radius: 13px;
-        gap: 10px;
+        min-height: 60px;
+        padding: 10px 14px 12px;
+        border-radius: 14px;
+        flex-wrap: wrap;
+        row-gap: 10px;
+        column-gap: 12px;
     }
 
+    .brand-logo,
     .logo {
-        font-size: 1.28rem;
+        order: 1;
+        font-size: 1.32rem;
+    }
+
+    .brand-mark {
+        width: 26px;
+        height: 26px;
     }
 
     .nav-links {
@@ -165,6 +248,8 @@
     }
 
     .mobile-menu-toggle {
+        order: 2;
+        margin-left: auto;
         display: block;
     }
 }

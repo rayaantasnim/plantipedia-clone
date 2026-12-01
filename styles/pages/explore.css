@@ -140,6 +140,24 @@
     background: rgba(165, 255, 155, 0.14);
 }
 
+/* Spacious 2-Column Plant Card Grid on Explore Page */
+
+.explore-page-main .plant-grid,
+#explore-grid.plant-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+}
+
+.explore-page-main .plant-card-image,
+#explore-grid .plant-card-image {
+    aspect-ratio: 16 / 10;
+}
+
+.explore-page-main .plant-card-content,
+#explore-grid .plant-card-content {
+    padding: 28px;
+}
+
 .explore-empty-state {
     grid-column: 1 / -1;
     padding: 55px 24px;
@@ -156,4 +174,21 @@
 
 .explore-empty-state p {
     color: var(--text-secondary);
+}
+
+@media (max-width: 700px) {
+    .explore-page-main {
+        margin-top: 145px;
+    }
+
+    .explore-page-main .plant-grid,
+    #explore-grid.plant-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .explore-page-main .plant-card-content,
+    #explore-grid .plant-card-content {
+        padding: 22px;
+    }
 }

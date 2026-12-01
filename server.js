@@ -17,6 +17,12 @@ app.use((req, _res, next) => {
   next();
 });
 
+// Serve custom SVG favicon on /favicon.ico requests as well
+app.get("/favicon.ico", (_req, res) => {
+  res.type("image/svg+xml");
+  res.sendFile(path.join(__dirname, "assets/vectors/favicon.svg"));
+});
+
 app.use(express.static(__dirname));
 
 app.listen(PORT, HOST, () => {

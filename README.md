@@ -50,6 +50,7 @@ plantipedia-clone/
 │   └── site.config.js                         # Global site metadata, canonical base URL, page size & fallback path
 ├── assets/
 │   └── vectors/
+│       ├── favicon.svg                        # Custom layered botanical emblem SVG favicon
 │       └── plant-fallback.svg                 # Crisp botanical SVG fallback for missing/broken species photos
 ├── styles/
 │   ├── main.css                               # Central CSS orchestrator importing all modular style layers

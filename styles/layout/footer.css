@@ -35,16 +35,14 @@
     padding-bottom: 40px;
 }
 
-.footer-brand h2 {
-    color: #a5ff9b;
-    font-size: 28px;
-    font-weight: 700;
-    letter-spacing: 0.5px;
+.footer-brand .brand-logo-footer {
     margin-bottom: 16px;
+    font-size: 1.65rem;
 }
 
-.footer-brand h2 span {
-    font-size: 23px;
+.footer-brand .brand-logo-footer .brand-mark {
+    width: 32px;
+    height: 32px;
 }
 
 .footer-brand p {

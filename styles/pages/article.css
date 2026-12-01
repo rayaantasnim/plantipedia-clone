@@ -448,3 +448,10 @@
         grid-template-columns: 1fr;
     }
 }
+
+@media (max-width: 700px) {
+    .article-container,
+    .marigold-page {
+        margin-top: 145px;
+    }
+}

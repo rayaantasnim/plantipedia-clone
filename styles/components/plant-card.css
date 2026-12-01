@@ -27,7 +27,8 @@
 
 .plant-card-image {
     display: block;
-    height: 235px;
+    aspect-ratio: 16 / 10;
+    height: auto;
     overflow: hidden;
     background: #103220;
 }
@@ -104,9 +105,5 @@
     .plant-grid {
         grid-template-columns: 1fr;
         gap: 18px;
-    }
-
-    .plant-card-image {
-        height: 235px;
     }
 }
