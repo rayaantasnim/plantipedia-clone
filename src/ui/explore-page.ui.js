@@ -1,10 +1,12 @@
 import { SITE_CONFIG } from "../../config/site.config.js";
 import { PLANT_DATABASE } from "../data/plants.data.js";
 import { PLANT_CATEGORY_GROUPS } from "../data/categories.data.js";
-import { getAllCategories, getGroupBySlug, matchesCategoryGroup } from "../core/router.js";
+import { getGroupBySlug, matchesCategoryGroup } from "../core/router.js";
 import { searchPlants } from "../core/search-engine.js";
 import { normalizeText } from "../utils/text.utils.js";
 import { renderPlantCards } from "./plant-card.ui.js";
+
+const VALID_SORTS = new Set(["default", "az", "za", "featured"]);
 
 function getPageWindow(current, total) {
     if (total <= 7) {
@@ -23,7 +25,7 @@ function getPageWindow(current, total) {
 }
 
 /**
- * Initializes the Explore page filtering, URL synchronization, and sticky pagination.
+ * Initializes the Explore page filtering, sorting, URL synchronization, and sticky pagination.
  */
 export function initExplorePage() {
     const grid = document.getElementById("explore-grid");
@@ -32,7 +34,7 @@ export function initExplorePage() {
     const elements = {
         grid,
         pillsContainer: document.getElementById("category-filter-pills"),
-        subcategorySelect: document.getElementById("explore-subcategory-select"),
+        sortSelect: document.getElementById("explore-sort-select"),
         searchInput: document.getElementById("explore-filter-input"),
         resultsSummary: document.getElementById("explore-results-summary"),
         resetBtn: document.getElementById("explore-reset-btn"),
@@ -44,6 +46,7 @@ export function initExplorePage() {
     const state = {
         group: "all",
         exactCategory: "all",
+        sort: "default",
         query: "",
         page: 1
     };
@@ -53,11 +56,15 @@ export function initExplorePage() {
     const params = new URLSearchParams(window.location.search);
     const categoryParam = params.get("category");
     const typeParam = params.get("type");
+    const sortParam = params.get("sort");
     const queryParam = params.get("q");
     const pageParam = Number(params.get("page"));
 
     if (categoryParam) state.group = categoryParam;
     if (typeParam) state.exactCategory = typeParam;
+    if (sortParam && VALID_SORTS.has(sortParam)) {
+        state.sort = sortParam;
+    }
     if (queryParam) {
         state.query = queryParam;
         if (elements.searchInput) elements.searchInput.value = queryParam;
@@ -66,10 +73,26 @@ export function initExplorePage() {
         state.page = pageParam;
     }
 
+    if (elements.sortSelect) {
+        elements.sortSelect.value = state.sort;
+    }
+
+    const hasActiveFilters = () =>
+        state.group !== "all" ||
+        state.exactCategory !== "all" ||
+        state.sort !== "default" ||
+        state.query.trim().length > 0;
+
+    const syncClearButton = () => {
+        if (!elements.resetBtn) return;
+        elements.resetBtn.hidden = !hasActiveFilters();
+    };
+
     const syncURLParams = () => {
         const nextParams = new URLSearchParams();
         if (state.group !== "all") nextParams.set("category", state.group);
         if (state.exactCategory !== "all") nextParams.set("type", state.exactCategory);
+        if (state.sort !== "default") nextParams.set("sort", state.sort);
         if (state.query.trim()) nextParams.set("q", state.query.trim());
         if (state.page > 1) nextParams.set("page", String(state.page));
 
@@ -81,8 +104,45 @@ export function initExplorePage() {
     const updateActivePill = () => {
         if (!elements.pillsContainer) return;
         elements.pillsContainer.querySelectorAll(".filter-pill").forEach(btn => {
-            btn.classList.toggle("active", btn.dataset.categoryGroup === state.group);
+            const isActive = btn.dataset.categoryGroup === state.group;
+            btn.classList.toggle("active", isActive);
+            btn.setAttribute("aria-pressed", String(isActive));
         });
+    };
+
+    const resetAllFilters = () => {
+        state.group = "all";
+        state.exactCategory = "all";
+        state.sort = "default";
+        state.query = "";
+        state.page = 1;
+        if (elements.searchInput) elements.searchInput.value = "";
+        if (elements.sortSelect) elements.sortSelect.value = "default";
+        updateActivePill();
+        render();
+    };
+
+    const sortPlants = list => {
+        if (state.sort === "az") {
+            return [...list].sort((a, b) => a.name.localeCompare(b.name));
+        }
+        if (state.sort === "za") {
+            return [...list].sort((a, b) => b.name.localeCompare(a.name));
+        }
+        if (state.sort === "featured") {
+            return [...list].sort((a, b) => {
+                const aHasArticle = a.file ? 1 : 0;
+                const bHasArticle = b.file ? 1 : 0;
+                if (aHasArticle !== bHasArticle) return bHasArticle - aHasArticle;
+
+                const aFeatured = a.featured ? 1 : 0;
+                const bFeatured = b.featured ? 1 : 0;
+                if (aFeatured !== bFeatured) return bFeatured - aFeatured;
+
+                return a.name.localeCompare(b.name);
+            });
+        }
+        return list;
     };
 
     const getFilteredPlants = () => {
@@ -101,7 +161,7 @@ export function initExplorePage() {
             list = scored.filter(p => allowedIds.has(p.id));
         }
 
-        return list;
+        return sortPlants(list);
     };
 
     const renderEmptyState = () => {
@@ -112,9 +172,19 @@ export function initExplorePage() {
         heading.textContent = "No plants matched your filters";
 
         const copy = document.createElement("p");
-        copy.textContent = "Try clearing the search query or selecting a broader botanical category.";
+        copy.textContent = "Try adjusting your search keywords or clearing active botanical filters.";
 
         box.append(heading, copy);
+
+        if (hasActiveFilters()) {
+            const clearAction = document.createElement("button");
+            clearAction.type = "button";
+            clearAction.className = "explore-empty-reset-btn";
+            clearAction.textContent = "Clear All Filters";
+            clearAction.addEventListener("click", resetAllFilters);
+            box.appendChild(clearAction);
+        }
+
         elements.grid.replaceChildren(box);
     };
 
@@ -122,7 +192,7 @@ export function initExplorePage() {
         if (!elements.resultsSummary) return;
         const groupLabel =
             state.group === "all"
-                ? "All Categories"
+                ? "All Plants"
                 : getGroupBySlug(state.group)?.label || state.group;
 
         if (total === 0) {
@@ -132,7 +202,7 @@ export function initExplorePage() {
 
         const from = startIndex + 1;
         const to = startIndex + count;
-        elements.resultsSummary.textContent = `Showing ${from}–${to} of ${total} plants (${groupLabel})`;
+        elements.resultsSummary.textContent = `Showing ${from}–${to} of ${total} species · ${groupLabel}`;
     };
 
     const createPageButton = (label, targetPage, disabled, isActive = false) => {
@@ -204,6 +274,7 @@ export function initExplorePage() {
         const pageItems = filtered.slice(startIndex, startIndex + pageSize);
 
         syncURLParams();
+        syncClearButton();
 
         if (total === 0) {
             renderEmptyState();
@@ -217,40 +288,41 @@ export function initExplorePage() {
 
     if (elements.pillsContainer) {
         elements.pillsContainer.replaceChildren();
-        const createPill = (slug, text) => {
+
+        const createPill = (slug, label, count) => {
             const button = document.createElement("button");
             button.type = "button";
             button.className = "filter-pill";
             button.dataset.categoryGroup = slug;
-            button.textContent = text;
+
+            const labelSpan = document.createElement("span");
+            labelSpan.className = "filter-pill-label";
+            labelSpan.textContent = label;
+
+            const countBadge = document.createElement("span");
+            countBadge.className = "filter-pill-count";
+            countBadge.textContent = String(count);
+
+            button.append(labelSpan, countBadge);
+
             button.addEventListener("click", () => {
                 state.group = slug;
                 state.exactCategory = "all";
-                if (elements.subcategorySelect) elements.subcategorySelect.value = "all";
                 state.page = 1;
                 updateActivePill();
+                button.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
                 render();
             });
+
             return button;
         };
 
-        elements.pillsContainer.appendChild(createPill("all", `All Plants (${PLANT_DATABASE.length})`));
+        elements.pillsContainer.appendChild(createPill("all", "All Plants", PLANT_DATABASE.length));
         PLANT_CATEGORY_GROUPS.forEach(group => {
             const count = PLANT_DATABASE.filter(plant => matchesCategoryGroup(plant, group.slug)).length;
-            elements.pillsContainer.appendChild(createPill(group.slug, `${group.label} (${count})`));
+            elements.pillsContainer.appendChild(createPill(group.slug, group.label, count));
         });
         updateActivePill();
-    }
-
-    if (elements.subcategorySelect) {
-        getAllCategories().forEach(category => {
-            const count = PLANT_DATABASE.filter(plant => plant.category === category).length;
-            const option = document.createElement("option");
-            option.value = category;
-            option.textContent = `${category} (${count})`;
-            elements.subcategorySelect.appendChild(option);
-        });
-        elements.subcategorySelect.value = state.exactCategory;
     }
 
     if (elements.searchInput) {
@@ -261,25 +333,17 @@ export function initExplorePage() {
         });
     }
 
-    if (elements.subcategorySelect) {
-        elements.subcategorySelect.addEventListener("change", event => {
-            state.exactCategory = event.target.value;
+    if (elements.sortSelect) {
+        elements.sortSelect.addEventListener("change", event => {
+            const selected = event.target.value;
+            state.sort = VALID_SORTS.has(selected) ? selected : "default";
             state.page = 1;
             render();
         });
     }
 
     if (elements.resetBtn) {
-        elements.resetBtn.addEventListener("click", () => {
-            state.group = "all";
-            state.exactCategory = "all";
-            state.query = "";
-            state.page = 1;
-            if (elements.searchInput) elements.searchInput.value = "";
-            if (elements.subcategorySelect) elements.subcategorySelect.value = "all";
-            updateActivePill();
-            render();
-        });
+        elements.resetBtn.addEventListener("click", resetAllFilters);
     }
 
     render();

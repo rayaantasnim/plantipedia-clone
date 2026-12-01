@@ -144,23 +144,46 @@
         </p>
       </header>
 
-      <section class="explore-controls" aria-label="Filter plants">
+      <section class="explore-controls" aria-label="Filter and sort plants">
         <div class="explore-search-row">
-          <input
-            type="search"
-            id="explore-filter-input"
-            class="explore-filter-input"
-            placeholder="Filter by name, scientific name, or synonym..."
-            aria-label="Filter plant collection"
-          >
+          <div class="explore-search-field">
+            <svg class="explore-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+              <path d="M20 20L16.65 16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <input
+              type="search"
+              id="explore-filter-input"
+              class="explore-filter-input"
+              placeholder="Filter by name, scientific name, or synonym..."
+              aria-label="Filter plant collection"
+            >
+          </div>
 
-          <select
-            id="explore-subcategory-select"
-            class="explore-subcategory-select"
-            aria-label="Filter by exact botanical category"
-          >
-            <option value="all">All Exact Categories</option>
-          </select>
+          <div class="explore-action-controls">
+            <div class="explore-sort-group">
+              <label for="explore-sort-select" class="explore-sort-label">Sort by</label>
+              <select
+                id="explore-sort-select"
+                class="explore-sort-select"
+                aria-label="Sort plants"
+              >
+                <option value="default">Default</option>
+                <option value="az">Name: A–Z</option>
+                <option value="za">Name: Z–A</option>
+                <option value="featured">Featured Articles First</option>
+              </select>
+            </div>
+
+            <button
+              type="button"
+              id="explore-reset-btn"
+              class="explore-reset-btn"
+              hidden
+            >
+              Clear Filters
+            </button>
+          </div>
         </div>
 
         <div
@@ -175,9 +198,6 @@
         <p id="explore-results-summary" role="status" aria-live="polite">
           Loading plant collection...
         </p>
-        <button type="button" id="explore-reset-btn" class="explore-reset-btn">
-          Reset Filters
-        </button>
       </div>
 
       <div id="explore-grid" class="plant-grid"></div>

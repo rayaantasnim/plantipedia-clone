@@ -1,9 +1,10 @@
 import { PLANT_DATABASE } from "../data/plants.data.js";
 import { matchesCategoryGroup } from "../core/router.js";
 import { bindAllImageFallbacks } from "../utils/image.utils.js";
+import { bindAllCardTilts } from "./plant-card.ui.js";
 
 /**
- * Populates dynamic category counts on homepage cards and binds image fallbacks.
+ * Populates dynamic category counts on homepage cards, binds image fallbacks, and enables 3D card tilt.
  */
 export function initHomepageEnhancements() {
     document.querySelectorAll("[data-category-count]").forEach(el => {
@@ -13,4 +14,5 @@ export function initHomepageEnhancements() {
     });
 
     bindAllImageFallbacks();
+    bindAllCardTilts();
 }
