@@ -1,0 +1,170 @@
+/* =========================================================
+   PLANTIPEDIA — Glassmorphic Navigation & Mobile Menu
+========================================================= */
+
+.navbar {
+    width: min(92%, 1350px);
+    min-height: 74px;
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 10px 24px;
+    background: var(--background-glass);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 8px 35px rgba(0, 0, 0, 0.28);
+}
+
+.logo {
+    font-size: 1.55rem;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    color: var(--text-primary);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-links a {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--primary);
+}
+
+/* Mobile Hamburger Toggle & Panel */
+
+.mobile-menu-toggle {
+    display: none;
+    background: rgba(165, 255, 155, 0.08);
+    border: 1px solid rgba(165, 255, 155, 0.22);
+    border-radius: 10px;
+    cursor: pointer;
+    padding: 7px 9px;
+    flex-shrink: 0;
+    transition: var(--transition);
+}
+
+.mobile-menu-toggle:hover {
+    background: rgba(165, 255, 155, 0.18);
+}
+
+.mobile-menu-toggle span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--primary);
+    margin: 4px 0;
+    border-radius: 2px;
+    transition: transform 0.28s ease, opacity 0.22s ease;
+}
+
+.mobile-menu-toggle.active span:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+}
+
+.mobile-menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.mobile-menu-toggle.active span:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+}
+
+.mobile-menu-panel {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: min(250px, 85vw);
+    padding: 12px;
+    background: #092719;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    z-index: 1040;
+}
+
+.mobile-menu-panel.open {
+    display: block;
+    animation: searchAppear 0.2s ease both;
+}
+
+.mobile-menu-links {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.mobile-menu-links a {
+    display: block;
+    padding: 10px 14px;
+    border-radius: 9px;
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: var(--transition);
+}
+
+.mobile-menu-links a:hover,
+.mobile-menu-links a.active {
+    background: rgba(165, 255, 155, 0.12);
+    color: var(--primary);
+}
+
+@media (max-width: 1000px) {
+    .navbar {
+        padding: 10px 18px;
+        gap: 12px;
+    }
+
+    .nav-links {
+        gap: 18px;
+    }
+}
+
+@media (max-width: 700px) {
+    .navbar {
+        top: 10px;
+        width: 94%;
+        min-height: 62px;
+        padding: 8px 14px;
+        border-radius: 13px;
+        gap: 10px;
+    }
+
+    .logo {
+        font-size: 1.28rem;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .mobile-menu-toggle {
+        display: block;
+    }
+}
